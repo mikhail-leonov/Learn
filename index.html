@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Trainer</title>
+        <link rel="stylesheet" href="public/css/bootstrap/bootstrap.min.css">
+        <link rel="stylesheet" href="public/fonts/common/fraunces.css">
+        <link rel="stylesheet" href="public/icons/common/bootstrap-icons.css">
+        <link rel="stylesheet" href="public/css/app.css?v=1">
+    </head>
+    <body>
+        <header class="app-header">
+            <div class="container">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <div class="brand">
+                        <span class="brand-mark"><i class="bi bi-mortarboard"></i></span>
+                        <h1 class="brand-title" data-i18n="app.title">Trainer</h1>
+                    </div>
+                    <div class="header-actions">
+                        <!-- compact loader, tucked to the right like the language switch -->
+                        <div class="loader-bar">
+                            <label class="file-drop" id="fileDrop" data-i18n-attr="title:loader.hint">
+                                <input type="file" id="fileInput" accept=".json,application/json" hidden>
+                                <i class="bi bi-filetype-json"></i>
+                                <span class="file-drop-text" data-i18n="loader.prompt">Load JSON</span>
+                            </label>
+                        </div>
+                        <div class="btn-group" id="langSwitch" role="group" aria-label="Language"></div>
+                    </div>
+                </div>
+                <p class="brand-tagline" data-i18n="app.tagline">A question drill for knowledge worth keeping.</p>
+                <!-- status: read errors, plus the Clear all control once data is loaded -->
+                <div class="loader-status">
+                    <div class="loader-error" id="loaderError" hidden></div>
+                    <div class="loader-meta" id="loaderMeta" hidden>
+                        <button class="btn btn-sm btn-outline-danger" id="clearAll" data-i18n-attr="title:action.clear">
+                            <i class="bi bi-trash"></i> <span data-i18n="action.clear">Clear all</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="container">
+            <!-- Empty state -->
+            <section class="empty-state" id="emptyState">
+                <i class="bi bi-inboxes"></i>
+                <p data-i18n="empty.title">No questions loaded yet.</p>
+                <p class="empty-hint" data-i18n="empty.hint">Load a JSON file: a list of questions, each with 6 answers marked proper 0 or 1.</p>
+            </section>
+            <!-- Ready: data is loaded, waiting for Start -->
+            <section class="ready-state" id="readyState" hidden>
+                <div class="ready-card">
+                    <i class="bi bi-card-checklist"></i>
+                    <p class="ready-count" id="readyCount"></p>
+                    <button type="button" class="btn btn-play btn-lg" id="startBtn">
+                        <i class="bi bi-play-fill"></i> <span data-i18n="action.start">Start</span>
+                    </button>
+                </div>
+            </section>
+            <!-- Quiz: one question at a time -->
+            <section id="quiz" hidden>
+                <div class="quiz-head">
+                    <span class="quiz-pos" id="quizPos"></span>
+                    <span class="quiz-score" id="quizScore"></span>
+                </div>
+                <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+                <article class="question-card">
+                    <h2 class="question-text" id="questionText"></h2>
+                    <div class="answer-list" id="answerList"></div>
+                </article>
+                <div class="quiz-actions">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="quitBtn" data-i18n="action.quit">Quit</button>
+                    <div class="spacer"></div>
+                    <button type="button" class="btn btn-play" id="nextBtn" hidden>
+                        <span data-i18n="action.next">Next</span> <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+            <!-- Results -->
+            <section id="result" hidden>
+                <div class="score-card">
+                    <span class="score-label" data-i18n="result.title">Session complete</span>
+                    <span class="score-percent" id="scorePercent"></span>
+                    <p class="score-detail" id="scoreDetail"></p>
+                    <div class="score-actions">
+                        <button type="button" class="btn btn-play" id="restartBtn">
+                            <i class="bi bi-arrow-repeat"></i> <span data-i18n="action.restart">Try again</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="reviewBlock" hidden>
+                    <h2 class="review-title" data-i18n="result.missed">Questions you missed</h2>
+                    <div class="review-list" id="reviewList"></div>
+                </div>
+                <div class="perfect-note" id="perfectNote" hidden>
+                    <i class="bi bi-award"></i>
+                    <p data-i18n="result.perfect">A perfect run - every answer proper.</p>
+                </div>
+            </section>
+        </main>
+        <footer class="app-footer">
+            <div class="container">
+                <span data-i18n="footer.note">Built on the FT framework.</span>
+            </div>
+        </footer>
+        <!-- load order matters: bootstrap, then app.js (holds the FT engine), then language packs -->
+        <script src="public/js/bootstrap/bootstrap.min.js"></script>
+        <script src="public/js/app.js?v=1"></script>
+        <script src="public/js/lng/en.js?v=1"></script>
+        <script src="public/js/lng/ru.js?v=1"></script>
+    </body>
+</html>

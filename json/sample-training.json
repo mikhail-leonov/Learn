@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Which HTTP status code means 'Not Found'?",
+    "answers": [
+      { "text": "200", "proper": 0 },
+      { "text": "301", "proper": 0 },
+      { "text": "403", "proper": 0 },
+      { "text": "404", "proper": 1 },
+      { "text": "500", "proper": 0 },
+      { "text": "502", "proper": 0 }
+    ]
+  },
+  {
+    "question": "Which array method creates a NEW array in JavaScript?",
+    "answers": [
+      { "text": "push()", "proper": 0 },
+      { "text": "map()", "proper": 1 },
+      { "text": "sort()", "proper": 0 },
+      { "text": "reverse()", "proper": 0 },
+      { "text": "splice()", "proper": 0 },
+      { "text": "fill()", "proper": 0 }
+    ]
+  },
+  {
+    "question": "What does CSS specificity of an id selector compare to a class selector?",
+    "answers": [
+      { "text": "Lower", "proper": 0 },
+      { "text": "Equal", "proper": 0 },
+      { "text": "Higher", "proper": 1 },
+      { "text": "Depends on the browser", "proper": 0 },
+      { "text": "Depends on load order only", "proper": 0 },
+      { "text": "Ids have no specificity", "proper": 0 }
+    ]
+  },
+  {
+    "question": "Which of these is NOT a valid JSON value?",
+    "answers": [
+      { "text": "null", "proper": 0 },
+      { "text": "true", "proper": 0 },
+      { "text": "\"text\"", "proper": 0 },
+      { "text": "42", "proper": 0 },
+      { "text": "undefined", "proper": 1 },
+      { "text": "[]", "proper": 0 }
+    ]
+  },
+  {
+    "question": "Which event fires when the initial HTML document is fully parsed?",
+    "answers": [
+      { "text": "load", "proper": 0 },
+      { "text": "DOMContentLoaded", "proper": 1 },
+      { "text": "readystate", "proper": 0 },
+      { "text": "parsed", "proper": 0 },
+      { "text": "init", "proper": 0 },
+      { "text": "domready", "proper": 0 }
+    ]
+  }
+]

@@ -1,0 +1,295 @@
+/* css/app.css - Trainer
+   Aesthetic: the same archivist's desk as Anecdotes, but this is the exam drawer.
+   Questions are exam cards, answers are lettered answer-sheet rows, and the
+   examiner's blue pencil is the accent. Green check for proper, the red
+   margin line for wrong. Display face: Fraunces. Body: system sans. */
+:root {
+  --paper:      #f5f1e8;   /* aged paper background      */
+  --card:       #fffdf8;   /* exam card                  */
+  --ink:        #23211c;   /* text                       */
+  --muted:      #6f6a5f;   /* captions, counts           */
+  --rule:       #d8d0bf;   /* hairline dividers          */
+  --margin-red: #c0473a;   /* the red margin line / wrong */
+  --wrong-soft: #fbe9e7;   /* wrong answer tint          */
+  --tab:        #3c5a86;   /* examiner's blue pencil     */
+  --tab-soft:   #e6ebf3;   /* accent tint                */
+  --ok:         #2f6d4f;   /* proper answer green        */
+  --ok-soft:    #e4efe8;   /* proper answer tint         */
+  --shadow:     0 1px 2px rgba(35, 33, 28, .08), 0 8px 24px rgba(35, 33, 28, .06);
+  --radius:     10px;
+  --display:    "Fraunces", Georgia, "Times New Roman", serif;
+  --body:       system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  /* faint ruled-paper texture */
+  background-image: linear-gradient(transparent 31px, rgba(192, 71, 58, .05) 32px);
+  background-size: 100% 32px;
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+/* full-width layout */
+.container { max-width: 100%; }
+/* ---------- header ---------- */
+.app-header {
+  padding: 2.2rem 0 1.4rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.6rem;
+}
+.brand { display: flex; align-items: center; gap: .6rem; }
+.brand-mark {
+  display: grid; place-items: center;
+  width: 2.1rem; height: 2.1rem;
+  background: var(--tab); color: #fff;
+  border-radius: 7px; font-size: 1.05rem;
+}
+.brand-title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  letter-spacing: -.01em;
+  margin: 0;
+}
+.brand-tagline {
+  margin: .5rem 0 0;
+  color: var(--muted);
+  font-style: italic;
+  font-family: var(--display);
+  font-size: 1.02rem;
+}
+.header-actions {
+  display: flex; align-items: center; gap: .6rem;
+  flex-wrap: wrap; justify-content: flex-end;
+}
+/* language switch */
+.lang-btn { font-weight: 600; letter-spacing: .01em; }
+.lang-btn.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+/* ---------- loader (compact, tucked top-right) ---------- */
+.loader-bar { margin: 0; }
+.file-drop {
+  display: inline-flex; flex-direction: row; align-items: center; gap: .4rem;
+  width: auto; padding: .4rem .8rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer; text-align: center;
+  font-size: .9rem; font-weight: 600; line-height: 1.2;
+  transition: border-color .15s ease, background .15s ease, transform .05s ease;
+}
+.file-drop:hover { border-color: var(--tab); }
+.file-drop.is-over { border-color: var(--tab); background: var(--tab-soft); transform: scale(1.02); }
+.file-drop > .bi { font-size: 1.05rem; color: var(--tab); }
+.file-drop-text { font-weight: 600; }
+.loader-status { display: flex; flex-direction: column; align-items: flex-end; }
+.loader-error {
+  margin-top: .5rem; padding: .5rem .75rem;
+  background: var(--wrong-soft); color: #8a2b20;
+  border: 1px solid #e7b8b1; border-radius: 8px;
+  font-size: .92rem;
+}
+.loader-meta {
+  display: inline-flex; align-items: center; justify-content: flex-end;
+  gap: .5rem; margin-top: .5rem;
+}
+/* ---------- empty / ready states ---------- */
+.empty-state {
+  text-align: center; color: var(--muted);
+  padding: 3rem 1rem;
+}
+.empty-state .bi { font-size: 2.4rem; display: block; margin-bottom: .5rem; color: var(--rule); }
+.empty-state p { margin: 0 0 .9rem; }
+.empty-hint { font-size: .9rem; max-width: 34rem; margin-left: auto !important; margin-right: auto !important; }
+.ready-state { display: grid; place-items: center; padding: 2.5rem 1rem; }
+.ready-card {
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.2rem 3rem;
+}
+.ready-card .bi { font-size: 2.4rem; color: var(--tab); display: block; margin-bottom: .6rem; }
+.ready-count {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  margin: 0 0 1.2rem;
+}
+/* ---------- quiz ---------- */
+.quiz-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: .4rem;
+}
+.quiz-pos {
+  font-variant-numeric: tabular-nums; font-weight: 700;
+  color: var(--tab); font-size: .9rem; letter-spacing: .02em;
+}
+.quiz-score { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.progress-line {
+  height: 4px; border-radius: 999px;
+  background: var(--rule);
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+}
+.progress-fill {
+  height: 100%; width: 0;
+  background: var(--tab);
+  border-radius: 999px;
+  transition: width .25s ease;
+}
+.question-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.4rem 1.3rem 1.75rem;
+  box-shadow: var(--shadow);
+}
+/* the index-card red margin line */
+.question-card::before {
+  content: "";
+  position: absolute; top: .9rem; bottom: .9rem; left: .9rem;
+  width: 2px; background: var(--margin-red); opacity: .5;
+  border-radius: 2px;
+}
+.question-text {
+  font-family: var(--display);
+  font-weight: 600; font-size: 1.35rem;
+  margin: 0 0 1.1rem;
+}
+/* answer-sheet rows */
+.answer-list { display: grid; gap: .5rem; }
+.answer {
+  display: flex; align-items: center; gap: .75rem;
+  width: 100%; text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: .6rem .8rem;
+  font: inherit; color: var(--ink);
+  cursor: pointer;
+  transition: border-color .12s ease, background .12s ease;
+}
+.answer:hover:not(:disabled) { border-color: var(--tab); background: var(--tab-soft); }
+.answer:disabled { cursor: default; }
+.answer-letter {
+  flex: 0 0 auto;
+  display: grid; place-items: center;
+  width: 1.7rem; height: 1.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--card);
+  font-family: var(--display); font-weight: 600; font-size: .9rem;
+  color: var(--muted);
+}
+.answer:hover:not(:disabled) .answer-letter { border-color: var(--tab); color: var(--tab); }
+/* resolved states (after the user picks) */
+.answer.is-proper {
+  border-color: var(--ok); background: var(--ok-soft);
+}
+.answer.is-proper .answer-letter { border-color: var(--ok); background: var(--ok); color: #fff; }
+.answer.is-wrong {
+  border-color: var(--margin-red); background: var(--wrong-soft);
+}
+.answer.is-wrong .answer-letter { border-color: var(--margin-red); background: var(--margin-red); color: #fff; }
+.answer.is-dim { opacity: .55; }
+.answer-mark { margin-left: auto; font-size: 1rem; }
+.answer.is-proper .answer-mark { color: var(--ok); }
+.answer.is-wrong  .answer-mark { color: var(--margin-red); }
+.quiz-actions {
+  display: flex; align-items: center; gap: .5rem;
+  margin-top: 1rem;
+}
+.quiz-actions .spacer { flex: 1 1 auto; }
+/* ---------- results ---------- */
+.score-card {
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--tab);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.8rem 1rem 1.6rem;
+  margin-bottom: 1.6rem;
+}
+.score-label {
+  display: block;
+  text-transform: uppercase; letter-spacing: .08em;
+  font-size: .72rem; font-weight: 700; color: var(--tab);
+  margin-bottom: .3rem;
+}
+.score-percent {
+  display: block;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(3rem, 9vw, 4.5rem);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.score-detail { color: var(--muted); margin: .4rem 0 1.1rem; }
+.review-title {
+  font-family: var(--display);
+  font-weight: 600; font-size: 1.25rem;
+  margin: 0 0 .8rem;
+}
+.review-list { display: grid; gap: 1rem; }
+.review-item {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem 1rem 1.55rem;
+  box-shadow: var(--shadow);
+}
+.review-item::before {
+  content: "";
+  position: absolute; top: .8rem; bottom: .8rem; left: .85rem;
+  width: 2px; background: var(--margin-red); opacity: .7;
+  border-radius: 2px;
+}
+.review-question {
+  font-family: var(--display);
+  font-weight: 600; font-size: 1.08rem;
+  margin: 0 0 .6rem;
+}
+.review-row {
+  display: flex; align-items: baseline; gap: .5rem;
+  font-size: .95rem;
+  margin: .25rem 0;
+}
+.review-key {
+  flex: 0 0 auto;
+  text-transform: uppercase; letter-spacing: .06em;
+  font-size: .7rem; font-weight: 700;
+  padding: .1rem .5rem; border-radius: 999px;
+}
+.review-row.is-yours .review-key { background: var(--wrong-soft); color: var(--margin-red); }
+.review-row.is-proper .review-key { background: var(--ok-soft); color: var(--ok); }
+.review-row.is-yours  .review-val { color: var(--margin-red); }
+.review-row.is-proper .review-val { color: var(--ok); font-weight: 600; }
+.perfect-note {
+  text-align: center; color: var(--ok);
+  padding: 1.5rem 1rem;
+}
+.perfect-note .bi { font-size: 2.2rem; display: block; margin-bottom: .4rem; }
+.perfect-note p { margin: 0; font-family: var(--display); font-style: italic; }
+/* ---------- footer ---------- */
+.app-footer {
+  margin-top: 2.5rem; padding: 1.4rem 0;
+  border-top: 1px solid var(--rule);
+  color: var(--muted); font-size: .85rem; text-align: center;
+}
+/* ---------- buttons ---------- */
+.btn-play { background: var(--tab); border-color: var(--tab); color: #fff; }
+.btn-play:hover, .btn-play:focus { background: #2e4668; border-color: #2e4668; color: #fff; }
+/* ---------- accessibility / motion ---------- */
+:focus-visible { outline: 2px solid var(--tab); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+@media (max-width: 560px) {
+  .ready-card { padding: 1.8rem 1.4rem; width: 100%; }
+  .question-text { font-size: 1.2rem; }
+}
